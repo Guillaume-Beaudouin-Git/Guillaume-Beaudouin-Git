@@ -1,3 +1,5 @@
+<img alt="GitHub contributions over the last twelve months, drawn as a relief" src="https://raw.githubusercontent.com/Guillaume-Beaudouin-Git/Guillaume-Beaudouin-Git/output/activity.svg" width="846">
+
 # Guillaume Beaudouin
 
 Master's student in economic and financial engineering at Université de Rennes, working on energy and carbon markets, market regimes, rates and sovereign spreads, and systematic trading research.
