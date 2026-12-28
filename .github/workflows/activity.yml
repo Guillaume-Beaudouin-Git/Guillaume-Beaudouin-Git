@@ -1,0 +1,37 @@
+# Redraws the relief at the top of the README once a day. The image lives on the output branch,
+# which is replaced at every run, so main gets no daily commit.
+name: activity
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # needed to push the output branch; everything else stays closed
+
+concurrency:
+  group: activity
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: activity
+        run: python3 -m unittest
+      - name: Draw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 activity/build_activity.py --out "$RUNNER_TEMP/activity.svg"
+      - name: Publish on the output branch
+        run: |
+          git switch --orphan output
+          cp "$RUNNER_TEMP/activity.svg" .
+          git add activity.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "Contribution panel"
+          git push --quiet --force origin output
